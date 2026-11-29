@@ -12,6 +12,8 @@
 #define OW_WHITEOUT_CUTSCENE            GEN_LATEST // In Gen4+, whiting out shows an additional message and post whiteout event script cutscene with a healing NPC. (While this change was also in FRLG, for the sake of simplicity, setting this to GEN_3 will result in RSE behavior.)
 #define OW_DEFOG_FIELD_MOVE             FALSE      // If enabled, Defog can be used as a Field Move as seen in DPPt.
 #define OW_ROCK_CLIMB_FIELD_MOVE        FALSE      // If enabled, Rock Climb can be used as a Field Move as seen in DPPt.
+#define OW_FIELD_MOVES_WITHOUT_MON      TRUE       // Restoration: HM field moves (Cut, Flash, Rock Smash, Strength, Surf, Fly, Dive, Waterfall) work even if no party Pokémon knows the move. Badge requirements still apply. The first non-Egg party Pokémon is shown using the move.
+#define OW_FIELD_MOVES_NEED_HM_ITEM     TRUE       // Restoration: with OW_FIELD_MOVES_WITHOUT_MON, the player must also own the matching HM item (keeps story gating intact).
 #define OW_CHOOSE_FROM_PC_AND_PARTY     TRUE       // If enabled, NPCs like move tutors or trainers asking for trade will let you pick a Pokémon from your PC or party instead of just your party
 
 // Item Obtain Description Box

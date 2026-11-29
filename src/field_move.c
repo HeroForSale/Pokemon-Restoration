@@ -3,9 +3,13 @@
 #include "field_move.h"
 #include "fldeff.h"
 #include "fldeff_misc.h"
+#include "item.h"
+#include "overworld.h"
+#include "pokemon.h"
 #include "party_menu.h"
 #include "strings.h"
 #include "constants/field_move.h"
+#include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 
@@ -42,6 +46,65 @@ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
         .lockedMessage = gText_CantUseUntilNewBadge,
     },
 };
+
+// Restoration: HM field moves can be used without a party Pokémon that knows them.
+static enum Item GetHmItemForFieldMove(enum FieldMove fieldMove)
+{
+    switch (fieldMove)
+    {
+    case FIELD_MOVE_CUT:        return ITEM_HM01;
+    case FIELD_MOVE_FLY:        return ITEM_HM02;
+    case FIELD_MOVE_SURF:       return ITEM_HM03;
+    case FIELD_MOVE_STRENGTH:   return ITEM_HM04;
+    case FIELD_MOVE_FLASH:      return ITEM_HM05;
+    case FIELD_MOVE_ROCK_SMASH: return ITEM_HM06;
+    case FIELD_MOVE_WATERFALL:  return ITEM_HM07;
+    case FIELD_MOVE_DIVE:       return ITEM_HM08;
+    default:                    return ITEM_NONE;
+    }
+}
+
+// Badge checks are done by the callers, exactly as before.
+bool32 CanUseFieldMoveWithoutMon(enum FieldMove fieldMove)
+{
+    enum Item hm;
+
+    if (!OW_FIELD_MOVES_WITHOUT_MON)
+        return FALSE;
+
+    hm = GetHmItemForFieldMove(fieldMove);
+    if (hm == ITEM_NONE)
+        return FALSE;
+
+    if (!OW_FIELD_MOVES_NEED_HM_ITEM)
+        return TRUE;
+
+    // Never strand the player underwater.
+    if (fieldMove == FIELD_MOVE_DIVE && gMapHeader.mapType == MAP_TYPE_UNDERWATER)
+        return TRUE;
+
+    return CheckBagHasItem(hm, 1);
+}
+
+// Party slot shown using the move when nobody knows it: the first non-Egg Pokémon.
+// Returns PARTY_SIZE if the move can't be used this way.
+s32 GetFieldMoveStandInMon(enum FieldMove fieldMove)
+{
+    u32 i;
+
+    if (!CanUseFieldMoveWithoutMon(fieldMove))
+        return PARTY_SIZE;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE)
+            break;
+        if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
+            return i;
+    }
+    return PARTY_SIZE;
+}
 
 #define FLAG_TO_BADGE(flag) flag - FLAG_BADGE01_GET
 

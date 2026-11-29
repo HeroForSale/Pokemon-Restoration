@@ -2970,6 +2970,30 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         }
     }
 
+    // Restoration: menu-only HM moves (Fly, Flash) are offered on every Pokémon once usable,
+    // even if it doesn't know them. Room is capped so the 8-row menu never overflows.
+    {
+        static const u8 sMenuOnlyHmFieldMoves[] = { FIELD_MOVE_FLY, FIELD_MOVE_FLASH };
+
+        for (i = 0; i < ARRAY_COUNT(sMenuOnlyHmFieldMoves); i++)
+        {
+            u8 action = sMenuOnlyHmFieldMoves[i] + MENU_FIELD_MOVES;
+            bool32 alreadyListed = FALSE;
+
+            if (sPartyMenuInternal->numActions >= 1 + MAX_MON_MOVES)
+                break;
+            if (!IsFieldMoveUnlocked(sMenuOnlyHmFieldMoves[i]) || !CanUseFieldMoveWithoutMon(sMenuOnlyHmFieldMoves[i]))
+                continue;
+            for (j = 0; j < sPartyMenuInternal->numActions; j++)
+            {
+                if (sPartyMenuInternal->actions[j] == action)
+                    alreadyListed = TRUE;
+            }
+            if (!alreadyListed)
+                AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, action);
+        }
+    }
+
     if (!InBattlePike())
     {
         if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)

@@ -2317,6 +2317,16 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
         }
     }
 
+    if (gSpecialVar_Result == PARTY_SIZE)
+    {
+        s32 slot = GetFieldMoveStandInMon(fieldMove);
+        if (slot != PARTY_SIZE)
+        {
+            gSpecialVar_Result = slot;
+            gSpecialVar_0x8004 = GetMonData(&gParties[B_TRAINER_PLAYER][slot], MON_DATA_SPECIES);
+        }
+    }
+
     return FALSE;
 }
 
