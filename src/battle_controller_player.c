@@ -384,6 +384,15 @@ static void HandleInputChooseAction(enum BattlerId battler)
         {
             if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)) // If wild battle, pressing B moves cursor to "Run".
             {
+                // Restoration: pressing B again with the cursor already on "Run" runs.
+                if (JOY_NEW(B_BUTTON) && gActionSelectionCursor[battler] == 3)
+                {
+                    PlaySE(SE_SELECT);
+                    TryHideLastUsedBall();
+                    BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_RUN, 0);
+                    BtlController_Complete(battler);
+                    return;
+                }
                 PlaySE(SE_SELECT);
                 ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
                 gActionSelectionCursor[battler] = 3;
