@@ -2556,4 +2556,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+
+    // Pokemon Restoration: Noctowl. Gains Psychic as a third type on
+    // switch-in, and resisted hits do normal damage (Tinted Lens).
+    [ABILITY_WIZENED_SAGE] =
+    {
+        .name = _("Wizened Sage"),
+        .description = COMPOUND_STRING("Gains Psychic; Tinted Lens."),
+        .aiRating = 7,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
 };

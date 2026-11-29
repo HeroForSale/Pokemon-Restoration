@@ -3298,6 +3298,19 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
+        case ABILITY_WIZENED_SAGE:
+            // Pokemon Restoration: add Psychic as a third type, like Trick-or-Treat.
+            // Switching out resets types[2], so the type is lost on switch-out.
+            if (shouldAbilityTrigger
+             && !IS_BATTLER_OF_TYPE(battler, TYPE_PSYCHIC)
+             && GetActiveGimmick(battler) != GIMMICK_TERA)
+            {
+                gBattleMons[battler].types[2] = TYPE_PSYCHIC;
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_WIZENED_SAGE;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
         case ABILITY_PRESSURE:
             if (shouldAbilityTrigger)
             {
@@ -7499,6 +7512,7 @@ static inline uq4_12_t GetAttackerAbilitiesModifier(enum BattlerId battlerAtk, u
             return UQ_4_12(1.5);
         break;
     case ABILITY_TINTED_LENS:
+    case ABILITY_WIZENED_SAGE: // Pokemon Restoration: includes Tinted Lens
         if (typeEffectivenessModifier <= UQ_4_12(0.5))
             return UQ_4_12(2.0);
         break;
