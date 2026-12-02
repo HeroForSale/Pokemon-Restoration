@@ -3175,17 +3175,40 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_TAKAO ===
 Name: TAKAO
-Class: Black Belt
-Pic: Black Belt
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Intense
-Double Battle: No
+Music: Male
+Double Battle: Yes
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 No Bag: Yes
 
-Machop
-Level: 13
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Dwebble
+Ability: Sturdy
+Level: 18
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Smack Down
+- Bug Bite
+- Sand Attack
+- Withdraw
+
+Venipede @ Oran Berry
+Ability: Poison Point
+Level: 19
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Poison Tail
+- Bug Bite
+- Screech
+- Protect
+
+Shelmet
+Ability: Overcoat
+Level: 19
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Acid Spray
+- Struggle Bug
+- Mega Drain
+- Protect
 
 === TRAINER_HITOSHI ===
 Name: HITOSHI
@@ -4869,33 +4892,49 @@ Class: Leader
 Pic: Leader Brawly
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 No Bag: Yes
 
-Machop
-Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Karate Chop
-- Low Kick
-- Seismic Toss
-- Bulk Up
+Volbeat @ Oran Berry
+Ability: Prankster
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 252 HP / 128 Def / 128 SpD
+- Tailwind
+- Struggle Bug
+- Encore
+- Helping Hand
 
-Meditite
-Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Focus Punch
-- Light Screen
-- Reflect
-- Bulk Up
+Illumise @ Oran Berry
+Ability: Prankster
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 252 HP / 128 Def / 128 SpD
+- Thunder Wave
+- Struggle Bug
+- Wish
+- Helping Hand
 
-Makuhita @ Sitrus Berry
-Level: 19
+Wormadam-Sandy @ Passho Berry
+Ability: Overcoat
+Level: 21
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Arm Thrust
-- Vital Throw
-- Reversal
-- Bulk Up
+EVs: 252 HP / 252 Atk / 4 Def
+- Bug Bite
+- Rock Tomb
+- Sucker Punch
+- Protect
+
+Heracross @ Sitrus Berry
+Ability: Guts
+Level: 21
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Brick Break
+- Bug Bite
+- Aerial Ace
+- Endure
 
 === TRAINER_WATTSON_1 ===
 Name: WATTSON
@@ -10678,13 +10717,36 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 No Bag: Yes
 
-Machop
-Level: 13
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Surskit
+Ability: Swift Swim
+Level: 19
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bubble Beam
+- Struggle Bug
+- Quick Attack
+- Haze
+
+Dewpider @ Oran Berry
+Ability: Water Bubble
+Level: 19
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bubble Beam
+- Bug Bite
+- Bite
+- Infestation
+
+Charjabug
+Ability: Battery
+Level: 19
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Electroweb
+- Bug Bite
+- Bite
+- Mud-Slap
 
 === TRAINER_LILITH ===
 Name: LILITH
@@ -10702,17 +10764,31 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 === TRAINER_CRISTIAN ===
 Name: CRISTIAN
-Class: Black Belt
-Pic: Black Belt
+Class: Bug Catcher
+Pic: Bug Catcher
 Gender: Male
-Music: Intense
-Double Battle: No
+Music: Male
+Double Battle: Yes
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 No Bag: Yes
 
-Makuhita
-Level: 13
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Kricketune
+Ability: Technician
+Level: 18
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bug Bite
+- Struggle Bug
+- Fell Stinger
+- Sing
+
+Karrablast @ Oran Berry
+Ability: No Guard
+Level: 18
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bug Bite
+- Headbutt
+- Fury Cutter
+- Endure
 
 === TRAINER_SYLVIA ===
 Name: SYLVIA
