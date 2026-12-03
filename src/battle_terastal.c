@@ -73,6 +73,10 @@ bool32 CanTerastallize(enum BattlerId battler)
     if (gBattleMons[battler].volatiles.transformed && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_TERAPAGOS)
         return FALSE;
 
+    // Pokemon Restoration: Tera stays off for everyone until the unlock flag is set.
+    if (!TESTING && B_FLAG_TERA_UNLOCKED != 0 && !FlagGet(B_FLAG_TERA_UNLOCKED))
+        return FALSE;
+
     // Prevents Zigzagoon from terastalizing in vanilla.
     if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE && !IsOnPlayerSide(battler))
         return FALSE;

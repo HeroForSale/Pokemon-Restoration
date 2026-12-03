@@ -240,7 +240,7 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         data = trainerMon->teraType;
         SetMonData(mon, MON_DATA_TERA_TYPE, &data);
     }
-    else if (!trainer->smartTera)
+    else // Pokemon Restoration: trainer mons only Tera with an explicit Tera Type line, even with Smart Tera AI
     {
         data = TYPE_MYSTERY;
         SetMonData(mon, MON_DATA_TERA_TYPE, &data);
