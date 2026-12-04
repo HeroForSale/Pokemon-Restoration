@@ -237,8 +237,33 @@ Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 
 Poochyena
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Ability: Quick Feet
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+- Bite
+- Howl
+- Sand Attack
+- Tackle
+
+Chewtle
+Ability: Strong Jaw
+Level: 10
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+- Bite
+- Water Gun
+- Tackle
+
+Carvanha @ Oran Berry
+Ability: Rough Skin
+Level: 11
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+- Aqua Jet
+- Poison Fang
+- Focus Energy
+- Leer
 
 === TRAINER_MARCEL ===
 Name: MARCEL
@@ -11471,19 +11496,19 @@ Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 
 Wurmple
-Level: 3
+Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Wurmple
-Level: 3
+Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Wurmple
-Level: 3
+Silcoon
+Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Wurmple
-Level: 3
+Cascoon
+Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JOSE ===
@@ -11560,11 +11585,11 @@ Double Battle: No
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 
 Nincada
-Level: 6
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-Nincada
-Level: 6
+Venipede
+Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JAMES_2 ===
