@@ -757,4 +757,8 @@ PetalburgCity_Text_WellMaybeNot:
 PetalburgCity_Text_ImLookingForTalentedTrainers:
 	.string "I'm roaming the land in search of\n"
 	.string "talented TRAINERS.\p"
+	.string "…\p"
+	.string "Does the sea breeze seem weaker\n"
+	.string "to you this year?\p"
+	.string "Hm. Maybe it's just me.\n"
 	.string "I'm sorry to have taken your time.$"
