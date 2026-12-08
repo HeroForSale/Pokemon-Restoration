@@ -860,6 +860,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_TIMETODYNAMAX]                        = COMPOUND_STRING("Time to Dynamax!"),
     [STRINGID_TIMETOGIGANTAMAX]                     = COMPOUND_STRING("Time to Gigantamax!"),
     [STRINGID_WIZENEDSAGEENTERS]                    = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s ancient wisdom made it part Psychic type!"),
+    [STRINGID_CAUGHTMONITEMTOBAG]                   = COMPOUND_STRING("{B_DEF_NAME} was holding {B_BUFF1}. It was put in the Bag.\p"),
+    [STRINGID_CAUGHTMONITEMBAGFULL]                 = COMPOUND_STRING("{B_DEF_NAME} is holding {B_BUFF1}, but the Bag is full. It kept the item.\p"),
     [STRINGID_QUESTIONFORFEITBATTLE]                = COMPOUND_STRING("Would you like to give up on this battle and quit now? Quitting the battle is the same as losing the battle."),
     [STRINGID_POWERCONSTRUCTPRESENCEOFMANY]         = COMPOUND_STRING("You sense the presence of many!"),
     [STRINGID_POWERCONSTRUCTTRANSFORM]              = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} transformed into its Complete Forme!"),
@@ -1381,6 +1383,12 @@ const u16 gCaughtMonStringIds[] =
     [B_MSG_SOMEONES_BOX_FULL]  = STRINGID_PKMNBOXSOMEONESPCFULL,
     [B_MSG_LANETTES_BOX_FULL]  = STRINGID_PKMNBOXLANETTESPCFULL,
     [B_MSG_SWAPPED_INTO_PARTY] = STRINGID_PKMNSENTTOPCAFTERCATCH,
+};
+
+const u16 gCaughtMonItemStringIds[] =
+{
+    [B_MSG_CAUGHT_ITEM_TO_BAG]   = STRINGID_CAUGHTMONITEMTOBAG,
+    [B_MSG_CAUGHT_ITEM_BAG_FULL] = STRINGID_CAUGHTMONITEMBAGFULL,
 };
 
 const u16 gRoomsStringIds[] =

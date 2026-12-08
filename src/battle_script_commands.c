@@ -9051,6 +9051,36 @@ void RestoreTarget(void)
     gBattlerTarget = gBattleStruct->savedBattlerTarget[gBattleStruct->savedTargetCount];
 }
 
+// Pokemon Restoration: move a caught mon's held item to the Bag (B_CATCH_TAKE_HELD_ITEM).
+// Jumps to noItemInstr when there is nothing to report.
+void BS_TakeCaughtMonItem(void)
+{
+    NATIVE_ARGS(const u8 *noItemInstr);
+    u32 battler = GetCatchingBattler();
+    struct Pokemon *caughtMon = GetBattlerMon(battler);
+    u16 item = GetMonData(caughtMon, MON_DATA_HELD_ITEM);
+
+    if (!B_CATCH_TAKE_HELD_ITEM || item == ITEM_NONE || ItemIsMail(item))
+    {
+        gBattlescriptCurrInstr = cmd->noItemInstr;
+        return;
+    }
+
+    PREPARE_ITEM_BUFFER(gBattleTextBuff1, item);
+    if (AddBagItem(item, 1))
+    {
+        u16 none = ITEM_NONE;
+        SetMonData(caughtMon, MON_DATA_HELD_ITEM, &none);
+        gBattleMons[battler].item = ITEM_NONE;
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CAUGHT_ITEM_TO_BAG;
+    }
+    else
+    {
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CAUGHT_ITEM_BAG_FULL;
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_SaveTarget(void)
 {
     NATIVE_ARGS();

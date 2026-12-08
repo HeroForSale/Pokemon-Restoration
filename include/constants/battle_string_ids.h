@@ -726,6 +726,8 @@ enum StringID
     STRINGID_LOSTSOMEOFITSHP,
     STRINGID_BELCHCANTUSE,
     STRINGID_WIZENEDSAGEENTERS,
+    STRINGID_CAUGHTMONITEMTOBAG,
+    STRINGID_CAUGHTMONITEMBAGFULL,
     STRINGID_COUNT
 };
 
@@ -956,6 +958,13 @@ enum CaughtMonStringID
     B_MSG_SOMEONES_BOX_FULL,
     B_MSG_LANETTES_BOX_FULL,
     B_MSG_SWAPPED_INTO_PARTY,
+};
+
+// gCaughtMonItemStringIds (Pokemon Restoration: held item of a caught mon goes to the Bag)
+enum CaughtMonItemStringID
+{
+    B_MSG_CAUGHT_ITEM_TO_BAG,
+    B_MSG_CAUGHT_ITEM_BAG_FULL,
 };
 
 // gPrimalWeatherBlocksStringIds

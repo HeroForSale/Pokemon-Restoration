@@ -191,6 +191,11 @@ BattleScript_SuccessBallThrow::
 	getexp BS_TARGET
 	sethword gBattle_BG2_X, 0
 BattleScript_TryPrintCaughtMonInfo:
+	callnative BS_TakeCaughtMonItem
+	.4byte BattleScript_TryPrintCaughtMonInfoNoItem
+	printfromtable gCaughtMonItemStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_TryPrintCaughtMonInfoNoItem:
 	jumpifbattletype BATTLE_TYPE_RECORDED, BattleScript_GiveCaughtMonEnd
 	trysetcaughtmondexflags BattleScript_TryNicknameCaughtMon
 	printstring STRINGID_PKMNDATAADDEDTODEX
