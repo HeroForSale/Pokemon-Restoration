@@ -3838,6 +3838,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .baseSpAttack  = 39,
         .baseSpDefense = 56,
         .types = MON_TYPES(TYPE_ROCK, TYPE_WATER),
+        .itemRare = ITEM_BLUE_SHARD, // Starter Egg vendor shard (Arc 1 seabed)
         .catchRate = 120,
         .expYield = 61,
         .evYield_Attack = 1,

@@ -375,6 +375,14 @@ u16 GetStarterPokemon(u16 chosenStarterId)
     return sStarterMon[chosenStarterId];
 }
 
+// Starter of a given gen (STARTER_GEN_1..9) and slot (0 grass, 1 fire, 2 water). Used by the starter Egg vendor.
+u16 GetStarterMonByGen(u32 gen, u32 slot)
+{
+    if (gen <= STARTER_GEN_DEFAULT || gen >= STARTER_GEN_COUNT || slot >= STARTER_MON_COUNT)
+        return SPECIES_NONE;
+    return sStarterMonByGen[gen][slot];
+}
+
 static void VblankCB_StarterChoose(void)
 {
     LoadOam();
