@@ -5185,49 +5185,53 @@ Class: Leader
 Pic: Leader Juan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 No Bag: Yes
 
-Luvdisc
-Level: 41
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Water Pulse
-- Attract
-- Sweet Kiss
-- Flail
-
-Whiscash
-Level: 41
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Rain Dance
-- Water Pulse
-- Amnesia
-- Earthquake
-
-Sealeo
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Encore
-- Body Slam
-- Aurora Beam
-- Water Pulse
-
-Crawdaunt
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Water Pulse
-- Crabhammer
+Cyclizar @ Oran Berry
+Ability: Regenerator
+Level: 24
+Jolly Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Breaking Swipe
+- U-turn
 - Taunt
-- Leer
+- Quick Attack
 
-Kingdra @ Chesto Berry
-Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Druddigon @ Rocky Helmet
+Ability: Rough Skin
+Level: 25
+Adamant Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+- Dragon Claw
+- Crunch
+- Glare
+- Protect
+
+Turtonator @ Sitrus Berry
+Ability: Shell Armor
+Level: 25
+Modest Nature
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
+- Flamethrower
+- Dragon Pulse
+- Iron Defense
+- Protect
+
+Kingdra @ Scope Lens
+Ability: Sniper
+Level: 26
+Modest Nature
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Dragon Pulse
 - Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+- Focus Energy
+- Protect
 
 === TRAINER_JERRY_1 ===
 Name: JERRY
