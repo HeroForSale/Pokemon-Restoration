@@ -4939,6 +4939,10 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
 {
     s32 bonus = 0;
 
+    // Restoration: scale every friendship gain (rounded up); losses stay as they are
+    if (modifier > 0)
+        modifier = (modifier * P_FRIENDSHIP_GAIN_PERCENT + 99) / 100;
+
     if ((modifier > 0) && (itemHoldEffect == HOLD_EFFECT_FRIENDSHIP_UP))
         bonus += 150 * modifier / 100;
     else
