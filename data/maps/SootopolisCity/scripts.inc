@@ -7,7 +7,7 @@ SootopolisCity_MapScripts::
 	.byte 0
 
 SootopolisCity_OnLoad:
-	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+	call SootopolisCity_EventScript_CheckLockGymDoor
 	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_LegendariesNotArrived
 	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockHouseDoors
 	end
@@ -25,6 +25,14 @@ SootopolisCity_EventScript_LockHouseDoors::
 	setmetatile 45, 6, METATILE_Sootopolis_Door_Closed, TRUE
 	setmetatile 48, 25, METATILE_Sootopolis_Door_Closed, TRUE
 	setmetatile 51, 36, METATILE_Sootopolis_Door_Closed, TRUE
+	return
+
+@ Arc 1: Juan is gym 3, so his gym opens once the player has badge 2 (Brawly).
+@ This is the one place to change when story beats between Brawly and Sootopolis are added.
+SootopolisCity_EventScript_CheckLockGymDoor::
+	goto_if_set FLAG_BADGE02_GET, SootopolisCity_EventScript_GymDoorOpen
+	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+SootopolisCity_EventScript_GymDoorOpen::
 	return
 
 SootopolisCity_EventScript_LockGymDoor::
