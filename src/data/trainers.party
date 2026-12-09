@@ -2160,30 +2160,41 @@ Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_DAPHNE ===
-Name: DAPHNE
-Class: Lady
-Pic: Lady
-Gender: Female
-Music: Female
-Double Battle: No
+Name: RONAN
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Intense
+Double Battle: Yes
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 No Bag: Yes
 
-Luvdisc @ Nugget
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Attract
-- Sweet Kiss
-- Flail
-- Water Pulse
+Gabite
+Ability: Rough Skin
+Level: 24
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Claw
+- Bulldoze
+- Bite
+- Sand Tomb
 
-Luvdisc @ Nugget
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Attract
-- Safeguard
-- Take Down
-- Water Pulse
+Altaria @ Oran Berry
+Ability: Natural Cure
+Level: 24
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Disarming Voice
+- Cotton Guard
+- Round
+
+Drampa
+Ability: Berserk
+Level: 25
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Echoed Voice
+- Glare
+- Light Screen
 
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
 Name: GRUNT
@@ -2375,18 +2386,32 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Crunch
 
 === TRAINER_CONNIE ===
-Name: CONNIE
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
-Double Battle: No
+Name: AIDEN
+Class: Dragon Tamer
+Pic: Dragon Tamer
+Gender: Male
+Music: Intense
+Double Battle: Yes
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 No Bag: Yes
 
-Goldeen
-Level: 40
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Noibat
+Ability: Infiltrator
+Level: 23
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Air Cutter
+- Bite
+- Super Fang
+- Gust
+
+Bagon @ Oran Berry
+Ability: Sheer Force
+Level: 23
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Headbutt
+- Bite
+- Leer
 
 === TRAINER_BRIDGET ===
 Name: BRIDGET
@@ -11452,17 +11477,31 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_ANDREA ===
 Name: ANDREA
-Class: Lass
-Pic: Lass
+Class: Cooltrainer
+Pic: Cooltrainer F
 Gender: Female
-Music: Female
-Double Battle: No
+Music: Cool
+Double Battle: Yes
 AI: Basic Trainer / Smart Mon Choices / HP Aware
 No Bag: Yes
 
-Luvdisc
-Level: 40
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Vibrava
+Ability: Levitate
+Level: 24
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Dragon Breath
+- Bulldoze
+- Bug Bite
+- Sand Tomb
+
+Dipplin @ Oran Berry
+Ability: Supersweet Syrup
+Level: 24
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Syrup Bomb
+- Bullet Seed
+- Dragon Tail
+- Recover
 
 === TRAINER_CRISSY ===
 Name: CRISSY

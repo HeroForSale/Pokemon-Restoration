@@ -1,83 +1,60 @@
 SootopolisCity_Gym_1F_MapScripts::
-	map_script MAP_SCRIPT_ON_FRAME_TABLE, SootopolisCity_Gym_1F_OnFrame
-	map_script MAP_SCRIPT_ON_RESUME, SootopolisCity_Gym_1F_OnResume
-	map_script MAP_SCRIPT_ON_LOAD, SootopolisCity_Gym_1F_OnLoad
-	map_script MAP_SCRIPT_ON_TRANSITION, SootopolisCity_Gym_1F_OnTransition
 	.byte 0
 
-SootopolisCity_Gym_1F_OnTransition:
-	setvar VAR_ICE_STEP_COUNT, 1
+@ Arc 1: lava gym, ice floor puzzle removed. Stairs are always open in the layout.
+
+SootopolisCity_Gym_1F_EventScript_Aiden::
+	trainerbattle_double TRAINER_CONNIE, SootopolisCity_Gym_1F_Text_AidenIntro, SootopolisCity_Gym_1F_Text_AidenDefeat, SootopolisCity_Gym_1F_Text_GymTrainerNeedTwoMons
+	msgbox SootopolisCity_Gym_1F_Text_AidenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_1F_OnResume:
-	setstepcallback STEP_CB_SOOTOPOLIS_ICE
+SootopolisCity_Gym_1F_EventScript_Andrea::
+	trainerbattle_double TRAINER_ANDREA, SootopolisCity_Gym_1F_Text_AndreaIntro, SootopolisCity_Gym_1F_Text_AndreaDefeat, SootopolisCity_Gym_1F_Text_GymTrainerNeedTwoMons
+	msgbox SootopolisCity_Gym_1F_Text_AndreaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_1F_OnLoad:
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
-	special SetSootopolisGymCrackedIceMetatiles
+SootopolisCity_Gym_1F_EventScript_Ronan::
+	trainerbattle_double TRAINER_DAPHNE, SootopolisCity_Gym_1F_Text_RonanIntro, SootopolisCity_Gym_1F_Text_RonanDefeat, SootopolisCity_Gym_1F_Text_GymTrainerNeedTwoMons
+	msgbox SootopolisCity_Gym_1F_Text_RonanPostBattle, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles::
-	goto_if_lt VAR_ICE_STEP_COUNT, 8, SootopolisCity_Gym_1F_EventScript_StopCheckingStairs  @ All stairs ice
-	goto_if_lt VAR_ICE_STEP_COUNT, 28, SootopolisCity_Gym_1F_EventScript_OpenFirstStairs
-	goto_if_lt VAR_ICE_STEP_COUNT, 67, SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairs
-	setmetatile 8, 4, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 8, 5, METATILE_SootopolisGym_Stairs, FALSE
-SootopolisCity_Gym_1F_EventScript_OpenFirstAndSecondStairs::
-	setmetatile 8, 10, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 8, 11, METATILE_SootopolisGym_Stairs, FALSE
-SootopolisCity_Gym_1F_EventScript_OpenFirstStairs::
-	setmetatile 8, 15, METATILE_SootopolisGym_Stairs, FALSE
-	setmetatile 8, 16, METATILE_SootopolisGym_Stairs, FALSE
-SootopolisCity_Gym_1F_EventScript_StopCheckingStairs::
-	return
+SootopolisCity_Gym_1F_Text_GymTrainerNeedTwoMons:
+	.string "Battles here are fought two POKéMON\n"
+	.string "at a time. Come back with at least\l"
+	.string "two that can battle!$"
 
-SootopolisCity_Gym_1F_OnFrame:
-	map_script_2 VAR_ICE_STEP_COUNT, 8, SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs
-	map_script_2 VAR_ICE_STEP_COUNT, 28, SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs
-	map_script_2 VAR_ICE_STEP_COUNT, 67, SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs
-	map_script_2 VAR_ICE_STEP_COUNT, 0, SootopolisCity_Gym_1F_EventScript_FallThroughIce
-	.2byte 0
+SootopolisCity_Gym_1F_Text_AidenIntro:
+	.string "Feel that heat? Dragons were born\n"
+	.string "in fire like this!$"
 
-SootopolisCity_Gym_1F_EventScript_UnlockFirstStairs::
-	addvar VAR_ICE_STEP_COUNT, 1
-	delay 40
-	playse SE_ICE_STAIRS
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
-	special DrawWholeMapView
-	end
+SootopolisCity_Gym_1F_Text_AidenDefeat:
+	.string "My dragons got cooled off…$"
 
-SootopolisCity_Gym_1F_EventScript_UnlockSecondStairs::
-	addvar VAR_ICE_STEP_COUNT, 1
-	delay 40
-	playse SE_ICE_STAIRS
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
-	special DrawWholeMapView
-	end
+SootopolisCity_Gym_1F_Text_AidenPostBattle:
+	.string "JUAN says a true dragon stays calm\n"
+	.string "even over boiling lava.$"
 
-SootopolisCity_Gym_1F_EventScript_UnlockThirdStairs::
-	addvar VAR_ICE_STEP_COUNT, 1
-	delay 40
-	playse SE_ICE_STAIRS
-	call SootopolisCity_Gym_1F_EventScript_CheckSetStairMetatiles
-	special DrawWholeMapView
-	end
+SootopolisCity_Gym_1F_Text_AndreaIntro:
+	.string "Graceful and fierce, like the\n"
+	.string "dragons of JUAN's GYM!$"
 
-SootopolisCity_Gym_1F_EventScript_FallThroughIce::
-	lockall
-	delay 20
-	applymovement LOCALID_PLAYER, SootopolisCity_Gym_1F_Movement_FallThroughIce
-	waitmovement 0
-	playse SE_FALL
-	delay 60
-	warphole MAP_SOOTOPOLIS_CITY_GYM_B1F
-	waitstate
-	end
+SootopolisCity_Gym_1F_Text_AndreaDefeat:
+	.string "Such elegance… from you?$"
 
-SootopolisCity_Gym_1F_Movement_FallThroughIce:
-	set_invisible
-	step_end
+SootopolisCity_Gym_1F_Text_AndreaPostBattle:
+	.string "Don't stare at the lava too long.\n"
+	.string "It almost looks like it's breathing.$"
+
+SootopolisCity_Gym_1F_Text_RonanIntro:
+	.string "Only one path leads to JUAN,\n"
+	.string "and I am standing on it!$"
+
+SootopolisCity_Gym_1F_Text_RonanDefeat:
+	.string "The path is yours…$"
+
+SootopolisCity_Gym_1F_Text_RonanPostBattle:
+	.string "JUAN's dragons are on another level.\n"
+	.string "Keep your cool up there.$"
 
 SootopolisCity_Gym_1F_EventScript_Juan::
 	trainerbattle_double TRAINER_JUAN_1, SootopolisCity_Gym_1F_Text_JuanIntro, SootopolisCity_Gym_1F_Text_JuanDefeat, SootopolisCity_Gym_1F_Text_JuanNeedTwoMons, SootopolisCity_Gym_1F_EventScript_JuanDefeated, NO_MUSIC
