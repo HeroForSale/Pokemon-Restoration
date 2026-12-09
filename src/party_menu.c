@@ -4896,6 +4896,203 @@ void ItemUseCB_BattleChooseMove(u8 taskId, TaskFunc task)
     gTasks[taskId].func = Task_HandleWhichMoveInput;
 }
 
+// ---------------------------------------------------------------------------
+// "Use how many?" picker for Rare Candy, Exp. Candies, EV-lowering Berries and
+// EV-raising items (vitamins, feathers). Only in the field party menu, and only
+// when more than one of the item would have an effect.
+// ---------------------------------------------------------------------------
+enum ItemQuantityKind
+{
+    ITEM_QTY_NONE,
+    ITEM_QTY_CANDY,
+    ITEM_QTY_EV_BERRY,
+    ITEM_QTY_EV_RAISE,
+};
+
+static EWRAM_DATA bool8 sItemQuantityChosen = FALSE;
+static EWRAM_DATA s16 sItemUseQuantity = 0;
+static EWRAM_DATA u16 sItemUseQuantityMax = 0;
+static EWRAM_DATA u8 sItemQuantityWindowId = 0;
+static EWRAM_DATA TaskFunc sItemUseQuantityTask = NULL;
+
+static const u8 sText_UseHowManyVar2[] = _("Use how many\n{STR_VAR_2}?");
+
+static const struct WindowTemplate sItemQuantityWindowTemplate =
+{
+    .bg = 2,
+    .tilemapLeft = 22,
+    .tilemapTop = 11,
+    .width = 5,
+    .height = 2,
+    .paletteNum = 14,
+    .baseBlock = 0x2E9, // Shares the Yes/No window's tiles; never shown together
+};
+
+static bool32 IsEvItemEffectType(enum ItemEffectType type)
+{
+    switch (type)
+    {
+    case ITEM_EFFECT_HP_EV:
+    case ITEM_EFFECT_ATK_EV:
+    case ITEM_EFFECT_DEF_EV:
+    case ITEM_EFFECT_SPEED_EV:
+    case ITEM_EFFECT_SPATK_EV:
+    case ITEM_EFFECT_SPDEF_EV:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static u32 GetEvFriendshipSnapshot(struct Pokemon *mon)
+{
+    // Berries only ever lower EVs and raise friendship, so a change in either sum means it worked
+    return GetMonData(mon, MON_DATA_FRIENDSHIP)
+         + ((GetMonData(mon, MON_DATA_HP_EV)
+         + GetMonData(mon, MON_DATA_ATK_EV)
+         + GetMonData(mon, MON_DATA_DEF_EV)
+         + GetMonData(mon, MON_DATA_SPEED_EV)
+         + GetMonData(mon, MON_DATA_SPATK_EV)
+         + GetMonData(mon, MON_DATA_SPDEF_EV)) << 8);
+}
+
+// Applies one more use of the item to mon. Returns FALSE if it did nothing.
+static bool32 TryApplyOneMoreItemUse(struct Pokemon *mon, enum Item item, enum ItemQuantityKind kind)
+{
+    u32 before;
+
+    switch (kind)
+    {
+    case ITEM_QTY_CANDY:
+        if (B_RARE_CANDY_CAP && GetMonData(mon, MON_DATA_LEVEL) >= GetCurrentLevelCap())
+            return FALSE;
+        return !ExecuteTableBasedItemEffect(mon, item, gPartyMenu.slotId, 0);
+    case ITEM_QTY_EV_BERRY:
+        before = GetEvFriendshipSnapshot(mon);
+        if (ExecuteTableBasedItemEffect(mon, item, gPartyMenu.slotId, 0))
+            return FALSE;
+        return GetEvFriendshipSnapshot(mon) != before;
+    case ITEM_QTY_EV_RAISE:
+        if (!NotUsingHPEVItemOnShedinja(mon, item))
+            return FALSE;
+        return !ExecuteTableBasedItemEffect(mon, item, gPartyMenu.slotId, 0);
+    default:
+        return FALSE;
+    }
+}
+
+// How many of the item can be used on mon before it stops having an effect,
+// limited by how many are in the Bag. Works on a copy, so mon is unchanged.
+static u16 GetMaxItemUseQuantity(struct Pokemon *mon, enum Item item, enum ItemQuantityKind kind)
+{
+    struct Pokemon copy = *mon;
+    u32 limit = CountTotalItemQuantityInBag(item);
+    u16 count = 0;
+
+    if (limit > 999)
+        limit = 999;
+    while (count < limit && TryApplyOneMoreItemUse(&copy, item, kind))
+        count++;
+    return count;
+}
+
+// Applies the item up to times more times. Returns how many uses had an effect.
+static u16 ApplyItemUsesRepeatedly(struct Pokemon *mon, enum Item item, enum ItemQuantityKind kind, u16 times)
+{
+    u16 count = 0;
+
+    while (count < times && TryApplyOneMoreItemUse(mon, item, kind))
+        count++;
+    return count;
+}
+
+static void PrintItemQuantity(void)
+{
+    ConvertIntToDecimalStringN(gStringVar1, sItemUseQuantity, STR_CONV_MODE_LEADING_ZEROS, sItemUseQuantityMax >= 100 ? 3 : 2);
+    StringExpandPlaceholders(gStringVar4, gText_xVar1);
+    FillWindowPixelBuffer(sItemQuantityWindowId, PIXEL_FILL(1));
+    AddTextPrinterParameterized(sItemQuantityWindowId, FONT_NORMAL, gStringVar4, 4, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sItemQuantityWindowId, COPYWIN_GFX);
+}
+
+static void RemoveItemQuantityWindow(void)
+{
+    ClearStdWindowAndFrameToTransparent(sItemQuantityWindowId, FALSE);
+    ClearWindowTilemap(sItemQuantityWindowId);
+    RemoveWindow(sItemQuantityWindowId);
+    ScheduleBgCopyTilemapToVram(2);
+}
+
+static void Task_HandleItemQuantityInput(u8 taskId)
+{
+    if (AdjustQuantityAccordingToDPadInput(&sItemUseQuantity, sItemUseQuantityMax) == TRUE)
+    {
+        PrintItemQuantity();
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        RemoveItemQuantityWindow();
+        sItemQuantityChosen = TRUE;
+        gItemUseCB(taskId, sItemUseQuantityTask);
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        RemoveItemQuantityWindow();
+        sItemQuantityChosen = FALSE;
+        gPartyMenuUseExitCallback = FALSE;
+        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+    }
+}
+
+static void Task_ShowItemQuantityWindow(u8 taskId)
+{
+    if (IsPartyMenuTextPrinterActive() != TRUE)
+    {
+        sItemQuantityWindowId = AddWindow(&sItemQuantityWindowTemplate);
+        DrawStdFrameWithCustomTileAndPalette(sItemQuantityWindowId, FALSE, 0x4F, 13);
+        sItemUseQuantity = 1;
+        PrintItemQuantity();
+        PutWindowTilemap(sItemQuantityWindowId);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = Task_HandleItemQuantityInput;
+    }
+}
+
+// Call at the start of an item-use callback. Returns TRUE if the picker was opened
+// (the callback must return; it is called again once a number is chosen).
+// Otherwise *quantity is set to how many to use (1 if no picker was needed).
+static bool32 TryOpenItemQuantityPicker(u8 taskId, TaskFunc task, struct Pokemon *mon, enum ItemQuantityKind kind, u16 *quantity)
+{
+    enum Item item = gSpecialVar_ItemId;
+
+    if (sItemQuantityChosen)
+    {
+        sItemQuantityChosen = FALSE;
+        *quantity = sItemUseQuantity;
+        return FALSE;
+    }
+
+    *quantity = 1;
+    if (gPartyMenu.menuType != PARTY_MENU_TYPE_FIELD || kind == ITEM_QTY_NONE)
+        return FALSE;
+
+    sItemUseQuantityMax = GetMaxItemUseQuantity(mon, item, kind);
+    if (sItemUseQuantityMax < 2)
+        return FALSE;
+
+    sItemUseQuantityTask = task;
+    gPartyMenuUseExitCallback = FALSE;
+    PlaySE(SE_SELECT);
+    CopyItemName(item, gStringVar2);
+    StringExpandPlaceholders(gStringVar4, sText_UseHowManyVar2);
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = Task_ShowItemQuantityWindow;
+    return TRUE;
+}
+
 void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
 {
     u16 hp = 0;
@@ -4906,6 +5103,11 @@ void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
     enum Item item = gSpecialVar_ItemId;
     bool8 canHeal, cannotUse;
     u32 oldStatus = GetMonData(mon, MON_DATA_STATUS);
+    u16 quantity, used = 1;
+    enum ItemQuantityKind qtyKind = IsEvItemEffectType(GetItemEffectType(item)) ? ITEM_QTY_EV_RAISE : ITEM_QTY_NONE;
+
+    if (TryOpenItemQuantityPicker(taskId, task, mon, qtyKind, &quantity))
+        return;
 
     if (NotUsingHPEVItemOnShedinja(mon, item) == FALSE)
     {
@@ -4921,6 +5123,8 @@ void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
                 canHeal = FALSE;
         }
         cannotUse = ExecuteTableBasedItemEffect(mon, item, gPartyMenu.slotId, 0);
+        if (!cannotUse && quantity > 1)
+            used += ApplyItemUsesRepeatedly(mon, item, qtyKind, quantity - 1);
     }
 
     if (cannotUse != FALSE)
@@ -4941,7 +5145,7 @@ void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
         if (!IsItemFlute(item))
         {
             PlaySE(SE_USE_ITEM);
-            RemoveBagItem(item, 1);
+            RemoveBagItem(item, used);
         }
         else
         {
@@ -5315,11 +5519,17 @@ void ItemUseCB_ReduceEV(u8 taskId, TaskFunc task)
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     enum Item item = gSpecialVar_ItemId;
     enum ItemEffectType effectType = GetItemEffectType(item);
-    u16 friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
-    u16 ev = ItemEffectToMonEv(mon, effectType);
-    bool8 cannotUseEffect = ExecuteTableBasedItemEffect(mon, item, gPartyMenu.slotId, 0);
-    u16 newFriendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
-    u16 newEv = ItemEffectToMonEv(mon, effectType);
+    u16 friendship, ev, newFriendship, newEv, quantity, used = 1;
+    bool8 cannotUseEffect;
+
+    if (TryOpenItemQuantityPicker(taskId, task, mon, ITEM_QTY_EV_BERRY, &quantity))
+        return;
+
+    friendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    ev = ItemEffectToMonEv(mon, effectType);
+    cannotUseEffect = ExecuteTableBasedItemEffect(mon, item, gPartyMenu.slotId, 0);
+    newFriendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+    newEv = ItemEffectToMonEv(mon, effectType);
 
     if (cannotUseEffect || (friendship == newFriendship && ev == newEv))
     {
@@ -5327,13 +5537,22 @@ void ItemUseCB_ReduceEV(u8 taskId, TaskFunc task)
         PlaySE(SE_SELECT);
         DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
         ScheduleBgCopyTilemapToVram(2);
-        gTasks[taskId].func = task;
+        if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD)
+            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        else
+            gTasks[taskId].func = task;
     }
     else
     {
+        if (quantity > 1)
+        {
+            used += ApplyItemUsesRepeatedly(mon, item, ITEM_QTY_EV_BERRY, quantity - 1);
+            newFriendship = GetMonData(mon, MON_DATA_FRIENDSHIP);
+            newEv = ItemEffectToMonEv(mon, effectType);
+        }
         gPartyMenuUseExitCallback = TRUE;
         PlaySE(SE_USE_ITEM);
-        RemoveBagItem(item, 1);
+        RemoveBagItem(item, used);
         GetMonNickname(mon, gStringVar1);
         ItemEffectToStatString(effectType, gStringVar2);
         if (friendship != newFriendship)
@@ -5349,7 +5568,10 @@ void ItemUseCB_ReduceEV(u8 taskId, TaskFunc task)
         }
         DisplayPartyMenuMessage(gStringVar4, TRUE);
         ScheduleBgCopyTilemapToVram(2);
-        gTasks[taskId].func = task;
+        if (gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD && CheckBagHasItem(item, 1))
+            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+        else
+            gTasks[taskId].func = task;
     }
 }
 
@@ -5848,12 +6070,18 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
     u16 *itemPtr = &gSpecialVar_ItemId;
     bool8 cannotUseEffect;
     u8 holdEffectParam = GetItemHoldEffectParam(*itemPtr);
+    u16 quantity, used = 1;
+
+    if (TryOpenItemQuantityPicker(taskId, task, mon, ITEM_QTY_CANDY, &quantity))
+        return;
 
     sInitialLevel = GetMonData(mon, MON_DATA_LEVEL);
     if (!(B_RARE_CANDY_CAP && sInitialLevel >= GetCurrentLevelCap()))
     {
         BufferMonStatsToTaskData(mon, arrayPtr);
         cannotUseEffect = ExecuteTableBasedItemEffect(mon, *itemPtr, gPartyMenu.slotId, 0);
+        if (!cannotUseEffect && quantity > 1)
+            used += ApplyItemUsesRepeatedly(mon, *itemPtr, ITEM_QTY_CANDY, quantity - 1);
         BufferMonStatsToTaskData(mon, &ptr->data[NUM_STATS]);
     }
     else
@@ -5900,7 +6128,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         sFinalLevel = GetMonData(mon, MON_DATA_LEVEL);
         gPartyMenuUseExitCallback = TRUE;
         UpdateMonDisplayInfoAfterRareCandy(gPartyMenu.slotId, mon);
-        RemoveBagItem(gSpecialVar_ItemId, 1);
+        RemoveBagItem(gSpecialVar_ItemId, used);
         GetMonNickname(mon, gStringVar1);
         if (sFinalLevel > sInitialLevel)
         {
@@ -5912,7 +6140,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
             }
             else // Exp Candies
             {
-                ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
+                ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1] * used, STR_CONV_MODE_LEFT_ALIGN, 7);
                 ConvertIntToDecimalStringN(gStringVar3, sFinalLevel, STR_CONV_MODE_LEFT_ALIGN, 3);
                 StringExpandPlaceholders(gStringVar4, gText_PkmnGainedExpAndElevatedToLvVar3);
             }
@@ -5924,7 +6152,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         else
         {
             PlaySE(SE_USE_ITEM);
-            ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1], STR_CONV_MODE_LEFT_ALIGN, 6);
+            ConvertIntToDecimalStringN(gStringVar2, sExpCandyExperienceTable[holdEffectParam - 1] * used, STR_CONV_MODE_LEFT_ALIGN, 7);
             StringExpandPlaceholders(gStringVar4, gText_PkmnGainedExp);
             DisplayPartyMenuMessage(gStringVar4, FALSE);
             ScheduleBgCopyTilemapToVram(2);
